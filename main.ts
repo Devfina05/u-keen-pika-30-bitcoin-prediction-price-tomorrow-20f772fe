@@ -44,7 +44,10 @@ const TARGET_DATE = "6 Dec"; // close of the day after entries close
 const crashRange = DEC3_OPEN - DEC3_LOW; // 8,080
 
 // 50% Fibonacci retracement of that crash: the halfway-back level.
-const fib50 = DEC3_LOW + 0.5 * crashRange; // 54,895
+// After a liquidation cascade, the first natural magnet for a bounce
+// is the midpoint of the drop, before the market decides direction.
+const FIB_RETRACEMENT = 0.5;
+const fib50 = DEC3_LOW + FIB_RETRACEMENT * crashRange; // 54,895
 
 // Round to the nearest $500: a clean psychological level the market
 // actually trades around, and the number the forecast commits to.
